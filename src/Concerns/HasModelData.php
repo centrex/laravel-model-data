@@ -1,12 +1,11 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 namespace Centrex\ModelData\Concerns;
 
 use Centrex\ModelData\Models\Data;
-use Illuminate\Database\Eloquent\Relations\MorphMany;
-use Illuminate\Database\Eloquent\Relations\MorphOne;
+use Illuminate\Database\Eloquent\Relations\{MorphMany, MorphOne};
 
 trait HasModelData
 {
@@ -16,7 +15,7 @@ trait HasModelData
             $this->getDataModelClassName(),
             'model',
             'model_type',
-            $this->getModelKeyColumnName()
+            $this->getModelKeyColumnName(),
         );
     }
 
@@ -33,7 +32,7 @@ trait HasModelData
             $this->getDataModelClassName(),
             'model',
             'model_type',
-            $this->getModelKeyColumnName()
+            $this->getModelKeyColumnName(),
         )->where('data_type', 'data');
     }
 
@@ -52,12 +51,12 @@ trait HasModelData
         return $this->modelData()->updateOrCreate(
             ['key' => $key],
             [
-                'key' => $key,
+                'key'        => $key,
                 'model_type' => $modelType,
-                'model_id' => $modelId,
-                'data_type' => $dataType,
-                'data' => $data,
-            ]
+                'model_id'   => $modelId,
+                'data_type'  => $dataType,
+                'data'       => $data,
+            ],
         );
     }
 
