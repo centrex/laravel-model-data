@@ -4,8 +4,8 @@ declare(strict_types = 1);
 
 namespace Centrex\ModelData;
 
-use Illuminate\Support\ServiceProvider;
 use Centrex\ModelData\Models\Data;
+use Illuminate\Support\ServiceProvider;
 
 class ModelDataServiceProvider extends ServiceProvider
 {
@@ -53,6 +53,6 @@ class ModelDataServiceProvider extends ServiceProvider
         $this->mergeConfigFrom(__DIR__ . '/../config/config.php', 'model-data');
 
         // Register the main class to use with the facade
-        $this->app->singleton('model-data', fn (): Data => new Data());
+        $this->app->singleton('model-data', fn (): Data => new Data);
     }
 }
